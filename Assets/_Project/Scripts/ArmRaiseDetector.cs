@@ -34,16 +34,9 @@ public class ArmRaiseDetector : MonoBehaviour
 
     public bool IsArmRaised { get; private set; }
 
-    private struct ArmPoints
-    {
-        public bool valid;
-        public Vector2 shoulder2D, elbow2D, wrist2D;
-        public Vector3 shoulder3D, elbow3D, wrist3D;
-    }
-
     private struct FrameData
     {
-        public ArmPoints left, right;
+        public ArmRaisePose left, right;
     }
 
     private readonly object _lock = new object();
@@ -88,7 +81,7 @@ public class ArmRaiseDetector : MonoBehaviour
     // Alias for projects that used the previous script's method.
     public void ReceivePose(PoseLandmarkerResult result) => SubmitPoseResult(result);
 
-    private ArmPoints ReadArm(
+    private ArmRaisePose ReadArm(
         System.Collections.Generic.IReadOnlyList<Mediapipe.Tasks.Components.Containers.Landmark> world,
         System.Collections.Generic.IReadOnlyList<Mediapipe.Tasks.Components.Containers.NormalizedLandmark> image,
         int shoulderIndex, int elbowIndex, int wristIndex)
@@ -106,38 +99,16 @@ public class ArmRaiseDetector : MonoBehaviour
         vis = Mathf.Min(vis, Mathf.Min(s.visibility ?? 1f,
               Mathf.Min(e.visibility ?? 1f, w.visibility ?? 1f)));
 
-        return new ArmPoints
+        return new ArmRaisePose
         {
-            valid = vis >= minVisibility,
-            shoulder3D = new Vector3(s.x, s.y, s.z),
-            elbow3D = new Vector3(e.x, e.y, e.z),
-            wrist3D = new Vector3(w.x, w.y, w.z),
-            shoulder2D = new Vector2(ns.x * imageAspectRatio, ns.y),
-            elbow2D = new Vector2(ne.x * imageAspectRatio, ne.y),
-            wrist2D = new Vector2(nw.x * imageAspectRatio, nw.y)
+            Valid = vis >= minVisibility,
+            Shoulder3D = new Vector3(s.x, s.y, s.z),
+            Elbow3D = new Vector3(e.x, e.y, e.z),
+            Wrist3D = new Vector3(w.x, w.y, w.z),
+            Shoulder2D = new Vector2(ns.x * imageAspectRatio, ns.y),
+            Elbow2D = new Vector2(ne.x * imageAspectRatio, ne.y),
+            Wrist2D = new Vector2(nw.x * imageAspectRatio, nw.y)
         };
-    }
-
-    private bool CheckArm(ArmPoints arm)
-    {
-        if (!arm.valid) return false;
-        Vector3 upper3D = arm.shoulder3D - arm.elbow3D;
-        Vector3 lower3D = arm.wrist3D - arm.elbow3D;
-        if (upper3D.sqrMagnitude < 1e-8f || lower3D.sqrMagnitude < 1e-8f)
-            return false;
-
-        float elbowAngle = Vector3.Angle(upper3D, lower3D);
-        Vector2 raisedDirection = arm.wrist2D - arm.shoulder2D;
-        float armLength = Vector2.Distance(arm.shoulder2D, arm.elbow2D)
-                        + Vector2.Distance(arm.elbow2D, arm.wrist2D);
-        if (armLength < 0.0001f || raisedDirection.sqrMagnitude < 1e-8f)
-            return false;
-
-        float verticalAngle = Vector2.Angle(raisedDirection, Vector2.down);
-        float heightAboveShoulder = arm.shoulder2D.y - arm.wrist2D.y;
-        return elbowAngle >= minElbowAngle &&
-               verticalAngle <= maxVerticalAngle &&
-               heightAboveShoulder >= armLength * minHeightRatio;
     }
 
     private void Update()
@@ -157,7 +128,8 @@ public class ArmRaiseDetector : MonoBehaviour
         if (received)
         {
             _lastFrameTime = Time.time;
-            IsArmRaised = CheckArm(frame.left) || CheckArm(frame.right);
+            IsArmRaised = frame.left.IsRaised(minElbowAngle, maxVerticalAngle, minHeightRatio) ||
+                          frame.right.IsRaised(minElbowAngle, maxVerticalAngle, minHeightRatio);
         }
         else if (Time.time - _lastFrameTime > lostTrackingTimeout)
         {

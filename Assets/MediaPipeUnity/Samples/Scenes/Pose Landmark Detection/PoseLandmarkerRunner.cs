@@ -13,21 +13,36 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
 {
   public class PoseLandmarkerRunner : VisionTaskApiRunner<PoseLandmarker>
   {
+
     [SerializeField] private PoseLandmarkerResultAnnotationController _poseLandmarkerResultAnnotationController;
 
     private Experimental.TextureFramePool _textureFramePool;
 
     public readonly PoseLandmarkDetectionConfig config = new PoseLandmarkDetectionConfig();
 
+    public PoseJointProvider JointProvider { get; private set; }
+
     public override void Stop()
     {
       base.Stop();
+      JointProvider?.SubmitPoseResult(default, -1);
       _textureFramePool?.Dispose();
       _textureFramePool = null;
     }
 
     protected override IEnumerator Run()
     {
+      JointProvider = GetComponent<PoseJointProvider>();
+      if (JointProvider == null)
+      {
+        JointProvider = gameObject.AddComponent<PoseJointProvider>();
+      }
+      var armRaiseCoordinator = GetComponent<ArmRaiseCoordinator>();
+      if (armRaiseCoordinator == null)
+      {
+        armRaiseCoordinator = gameObject.AddComponent<ArmRaiseCoordinator>();
+      }
+
       Debug.Log($"Delegate = {config.Delegate}");
       Debug.Log($"Image Read Mode = {config.ImageReadMode}");
       Debug.Log($"Model = {config.ModelName}");
@@ -51,6 +66,8 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
         Logger.LogError(TAG, "Failed to start ImageSource, exiting...");
         yield break;
       }
+
+      armRaiseCoordinator.SetImageSize(imageSource.textureWidth, imageSource.textureHeight);
 
       // Use RGBA32 as the input format.
       // TODO: When using GpuBuffer, MediaPipe assumes that the input format is BGRA, so maybe the following code needs to be fixed.
@@ -131,27 +148,18 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
         switch (taskApi.runningMode)
         {
           case Tasks.Vision.Core.RunningMode.IMAGE:
-            if (taskApi.TryDetect(image, imageProcessingOptions, ref result))
-            {
-              _poseLandmarkerResultAnnotationController.DrawNow(result);
-            }
-            else
-            {
-              _poseLandmarkerResultAnnotationController.DrawNow(default);
-            }
-            DisposeAllMasks(result);
-            break;
           case Tasks.Vision.Core.RunningMode.VIDEO:
-            if (taskApi.TryDetectForVideo(image, GetCurrentTimestampMillisec(), imageProcessingOptions, ref result))
-            {
-              _poseLandmarkerResultAnnotationController.DrawNow(result);
-            }
-            else
-            {
-              _poseLandmarkerResultAnnotationController.DrawNow(default);
-            }
+          {
+            var timestamp = GetCurrentTimestampMillisec();
+            var hasResult = taskApi.runningMode == Tasks.Vision.Core.RunningMode.IMAGE
+              ? taskApi.TryDetect(image, imageProcessingOptions, ref result)
+              : taskApi.TryDetectForVideo(image, timestamp, imageProcessingOptions, ref result);
+            var pose = hasResult ? result : default;
+            JointProvider.SubmitPoseResult(pose, timestamp);
+            _poseLandmarkerResultAnnotationController.DrawNow(pose);
             DisposeAllMasks(result);
             break;
+          }
           case Tasks.Vision.Core.RunningMode.LIVE_STREAM:
             taskApi.DetectAsync(image, GetCurrentTimestampMillisec(), imageProcessingOptions);
             break;
@@ -161,6 +169,7 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
 
     private void OnPoseLandmarkDetectionOutput(PoseLandmarkerResult result, Image image, long timestamp)
     {
+      JointProvider.SubmitPoseResult(result, timestamp);
       _poseLandmarkerResultAnnotationController.DrawLater(result);
       DisposeAllMasks(result);
     }
