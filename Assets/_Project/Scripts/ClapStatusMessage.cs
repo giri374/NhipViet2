@@ -59,7 +59,7 @@ namespace NhipViet.UI
 
         private void ShowWaitingStatus()
         {
-            message.text = $"Đang chờ vỗ tay · {clapCount} lần";
+            message.text = $"Vỗ tay để thắp đèn · {clapCount} lần";
         }
     }
 }
