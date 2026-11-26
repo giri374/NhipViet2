@@ -9,7 +9,6 @@ namespace NhipViet.Gameplay
         [SerializeField] private Transform lantern;
         [SerializeField] private Transform[] gates;
         [SerializeField] private Text scoreLabel;
-        [SerializeField] private Text message;
         [SerializeField] private float flapSpeed = 5.8f;
         [SerializeField] private float gravity = 15f;
         [SerializeField] private float scrollSpeed = 2.5f;
@@ -49,15 +48,7 @@ namespace NhipViet.Gameplay
             bool flap = Input.GetKeyDown(KeyCode.Space) || Input.GetMouseButtonDown(0)
                 || (Input.touchCount > 0 && Input.GetTouch(0).phase == TouchPhase.Began);
             if (flap)
-            {
-                if (!playing)
-                {
-                    ResetRound();
-                    message.gameObject.SetActive(false);
-                    playing = true;
-                }
-                velocity = flapSpeed;
-            }
+                Flap();
             if (!playing) return;
 
             float dt = Time.deltaTime;
@@ -67,7 +58,7 @@ namespace NhipViet.Gameplay
             Vector3 player = lantern.position;
             if (Mathf.Abs(player.y) + radius >= gameCamera.orthographicSize)
             {
-                EndRound();
+                playing = false;
                 return;
             }
             float travel = scrollSpeed * dt;
@@ -82,7 +73,7 @@ namespace NhipViet.Gameplay
                 if (Mathf.Abs(dx) < obstacleHalfWidth + radius &&
                     Mathf.Abs(heightInGate) + radius >= GapHalfHeight)
                 {
-                    EndRound();
+                    playing = false;
                     return;
                 }
                 if (previous + DrumObstacleHalfWidth + radius >= player.x &&
@@ -91,6 +82,20 @@ namespace NhipViet.Gameplay
                 if (gate.position.x < -gameCamera.orthographicSize * gameCamera.aspect - 1)
                     PlaceGate(gate, gate.position.x + gates.Length * spacing);
             }
+        }
+
+        public void Flap()
+        {
+            if (!isActiveAndEnabled)
+                return;
+
+            if (!playing)
+            {
+                ResetRound();
+                playing = true;
+            }
+
+            velocity = flapSpeed;
         }
 
         private void ScrollBackground(float travel)
@@ -102,13 +107,6 @@ namespace NhipViet.Gameplay
             Rect uv = panorama.uvRect;
             uv.x = Mathf.Repeat(uv.x + travel * backgroundSpeedMultiplier * uv.width / worldWidth, 1f);
             panorama.uvRect = uv;
-        }
-
-        private void EndRound()
-        {
-            playing = false;
-            message.text = "HẾT LƯỢT\nChạm hoặc nhấn Space để chơi lại";
-            message.gameObject.SetActive(true);
         }
     }
 }

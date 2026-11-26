@@ -60,6 +60,13 @@ public sealed class PoseJointProvider : MonoBehaviour
     // These properties and the joint getters are for main-thread consumers.
     public bool HasPose => current.HasImage || current.HasWorld;
     public long TimestampMillisec { get; private set; } = -1;
+    public float ImageAspectRatio { get; private set; } = 16f / 9f;
+
+    internal void SetImageSize(int width, int height)
+    {
+        if (width > 0 && height > 0)
+            ImageAspectRatio = (float)width / height;
+    }
 
     private void OnEnable()
     {

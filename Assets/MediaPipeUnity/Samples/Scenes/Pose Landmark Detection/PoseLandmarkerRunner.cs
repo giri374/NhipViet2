@@ -68,6 +68,7 @@ namespace Mediapipe.Unity.Sample.PoseLandmarkDetection
       }
 
       armRaiseCoordinator.SetImageSize(imageSource.textureWidth, imageSource.textureHeight);
+      JointProvider.SetImageSize(imageSource.textureWidth, imageSource.textureHeight);
 
       // Use RGBA32 as the input format.
       // TODO: When using GpuBuffer, MediaPipe assumes that the input format is BGRA, so maybe the following code needs to be fixed.
