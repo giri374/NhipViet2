@@ -18,7 +18,8 @@ namespace NhipViet.Gameplay
         private float backgroundSpeedMultiplier = 0.35f;
         [SerializeField] private float spacing = 4.5f;
         [SerializeField] private float radius = 0.36f;
-        private const float GateHalfWidth = 0.48f;
+        private const float LanternObstacleHalfWidth = 0.50f;
+        private const float DrumObstacleHalfWidth = 0.70f;
         private const float GapHalfHeight = 2.45f;
         private float velocity;
         private int score;
@@ -76,13 +77,16 @@ namespace NhipViet.Gameplay
                 float previous = gate.position.x;
                 gate.position += Vector3.left * travel;
                 float dx = gate.position.x - player.x;
-                if (Mathf.Abs(dx) < GateHalfWidth + radius &&
-                    Mathf.Abs(player.y - gate.position.y) + radius >= GapHalfHeight)
+                float heightInGate = player.y - gate.position.y;
+                float obstacleHalfWidth = heightInGate > 0 ? LanternObstacleHalfWidth : DrumObstacleHalfWidth;
+                if (Mathf.Abs(dx) < obstacleHalfWidth + radius &&
+                    Mathf.Abs(heightInGate) + radius >= GapHalfHeight)
                 {
                     EndRound();
                     return;
                 }
-                if (previous + GateHalfWidth + radius >= player.x && dx + GateHalfWidth + radius < 0)
+                if (previous + DrumObstacleHalfWidth + radius >= player.x &&
+                    dx + DrumObstacleHalfWidth + radius < 0)
                     scoreLabel.text = (++score).ToString();
                 if (gate.position.x < -gameCamera.orthographicSize * gameCamera.aspect - 1)
                     PlaceGate(gate, gate.position.x + gates.Length * spacing);
