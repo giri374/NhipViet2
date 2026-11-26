@@ -1,0 +1,312 @@
+{
+  "version": 1,
+  "title": "DrumMusic1",
+  "audioFile": "DrumMusic1.mp3",
+  "duration": 32,
+  "bpm": 120,
+  "lanes": 2,
+  "types": 1,
+  "notes": [
+    {
+      "time": 0.02,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 1,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 2,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 3,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 4,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 6,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 7,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 8,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 9,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 9.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 10,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 10.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 11,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 11.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 12,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 12.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 13,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 13.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 14,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 14.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 15,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 15.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 16,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 16.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 17,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 17.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 18,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 18.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 19,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 19.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 20,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 20.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 21,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 21.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 22,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 22.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 23,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 23.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 24,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 24.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 25,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 25.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 26,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 26.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 27,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 27.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 28,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 28.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 29,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 29.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 30,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 30.5,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 30.625,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 31,
+      "lane": 1,
+      "type": 0
+    },
+    {
+      "time": 31.5,
+      "lane": 1,
+      "type": 0
+    }
+  ],
+  "sections": [],
+  "generator": {
+    "enabled": true,
+    "randomize": true,
+    "transition": "step",
+    "points": [
+      {
+        "time": 0,
+        "factor": 1
+      },
+      {
+        "time": 9.26,
+        "factor": 1.85
+      },
+      {
+        "time": 22.46,
+        "factor": 2.35
+      }
+    ],
+    "spacing": 0.8
+  }
+}
