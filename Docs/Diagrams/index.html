@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nhịp Việt · Biểu đồ hệ thống</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f2f6f8;color:#182d39;font:16px/1.6 "Segoe UI",Arial,sans-serif}
+main {max-width:1400px;margin:auto;padding:40px 24px 70px}
+header,section {background:#fff;padding:30px clamp(16px,4vw,42px);border:1px solid #cddde6;border-radius:12px}
+h1,h2 {line-height:1.2;margin:0 0 12px}
+h1 {font-size:clamp(28px,5vw,46px)}
+h2 {font-size:clamp(20px,3vw,27px)}
+a {color:#155b76;text-underline-offset:3px}
+nav ul {display:flex;flex-wrap:wrap;gap:8px 22px;list-style:none;padding:0;margin:0}
+section {margin-top:22px}
+figure {margin:17px 0 0;border:1px solid #dbe6ed;border-radius:8px;overflow:auto}
+figure img {display:block;width:100%;min-width:720px;height:auto}
+@media print {
+  @page {size:A4 landscape;margin:10mm}
+  body,header,section {background:#fff}
+  main {padding:0}
+  header,section {border:0;border-radius:0;padding:0}
+  header,section {break-after:page}
+  nav,.file {display:none}
+  section {margin:0}
+  section p {margin:4px 0}
+  figure {border:0;overflow:visible}
+  figure img {width:100%;height:155mm;min-width:0;object-fit:contain}
+}
+</style>
+</head>
+<body><main>
+<header>
+<h1>Nhịp Việt · Biểu đồ hệ thống</h1>
+<p>Năm biểu đồ mô tả luồng chung từ nhận diện hành động hoặc tư thế đến chấm điểm. Mỗi nội dung chơi có thể áp dụng quy tắc chấm điểm riêng.</p>
+<nav aria-label="Mục lục"><ul><li><a href="#01-use-case">Biểu đồ ca sử dụng</a></li><li><a href="#02-kien-truc">Biểu đồ kiến trúc hệ thống</a></li><li><a href="#03-class">Biểu đồ lớp hệ thống</a></li><li><a href="#04-sequence">Biểu đồ tuần tự hệ thống</a></li><li><a href="#05-hoat-dong">Biểu đồ hoạt động hệ thống</a></li></ul></nav>
+</header>
+<section id="01-use-case">
+<h2>Biểu đồ ca sử dụng</h2>
+<p>Mô tả các tương tác của người chơi và webcam, cùng điều kiện để chấm điểm và cập nhật điểm. <a class="file" href="01-use-case.svg">Mở SVG</a></p>
+<figure><img src="01-use-case.svg" alt="Biểu đồ ca sử dụng"></figure>
+</section>
+<section id="02-kien-truc">
+<h2>Biểu đồ kiến trúc hệ thống</h2>
+<p>Webcam cung cấp dữ liệu cho lớp nhận diện. Kết quả nhận diện được xử lý theo quy tắc chấm điểm. <a class="file" href="02-kien-truc.svg">Mở SVG</a></p>
+<figure><img src="02-kien-truc.svg" alt="Biểu đồ kiến trúc hệ thống"></figure>
+</section>
+<section id="03-class">
+<h2>Biểu đồ lớp hệ thống</h2>
+<p>Liên kết giữa lớp cung cấp dữ liệu tư thế, nhận diện, chấm điểm và hiển thị. <a class="file" href="03-class.svg">Mở SVG</a></p>
+<figure><img src="03-class.svg" alt="Biểu đồ lớp hệ thống"></figure>
+</section>
+<section id="04-sequence">
+<h2>Biểu đồ tuần tự hệ thống</h2>
+<p>Thứ tự trao đổi dữ liệu trong một chu kỳ nhận diện và chấm điểm. <a class="file" href="04-sequence.svg">Mở SVG</a></p>
+<figure><img src="04-sequence.svg" alt="Biểu đồ tuần tự hệ thống"></figure>
+</section>
+<section id="05-hoat-dong">
+<h2>Biểu đồ hoạt động hệ thống</h2>
+<p>Điều kiện để chuyển từ nhận diện sang chấm điểm, cập nhật điểm và tiếp tục lượt chơi. <a class="file" href="05-hoat-dong.svg">Mở SVG</a></p>
+<figure><img src="05-hoat-dong.svg" alt="Biểu đồ hoạt động hệ thống"></figure>
+</section>
+</main></body></html>

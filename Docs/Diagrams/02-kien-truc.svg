@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="500" viewBox="0 105 1140 500" role="img" aria-labelledby="title desc">
+<title id="title">Biểu đồ kiến trúc hệ thống</title><desc id="desc">Dữ liệu đi từ webcam qua nhận diện tư thế đến chấm điểm trong Unity.</desc>
+<defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1 1 L8 5 L1 9" fill="none" stroke="#4b6271" stroke-width="1.5"/>
+            </marker>
+            <marker id="filled" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 1 L8 5 L0 9 Z" fill="#4b6271"/>
+            </marker>
+            <marker id="composition" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 5 L7 1 L14 5 L7 9 Z" fill="#4b6271"/>
+            </marker>
+        </defs>
+        <style>
+          text {font-family:"Segoe UI",Arial,sans-serif; fill:#182d39}
+          .mono {font-family:Consolas,"Courier New",monospace}
+          .label {paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}
+        </style>
+<rect x="0" y="0" width="1140" height="605" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.35"/>
+<rect x="405" y="117" width="330" height="52" rx="10" fill="#f2f6f8" stroke="#4b6271" stroke-width="1.35"/>
+<text x="570.0" y="148.78" text-anchor="middle" font-size="17" font-weight="650" style="fill:#182d39" class="">Webcam</text>
+<polyline points="570,169 570,243" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="619" y="192" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">khung hình</text>
+<rect x="48" y="207" width="1044" height="349" rx="12" fill="#f2f6f8" stroke="#c5d4de" stroke-width="1.35"/>
+<text x="64" y="233" text-anchor="start" font-size="16" font-weight="700" style="fill:#405768" class="">ỨNG DỤNG UNITY</text>
+<rect x="405" y="243" width="330" height="85" rx="10" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="570.0" y="268" text-anchor="middle" font-size="17" font-weight="670" style="fill:#182d39" class="">Nhận diện hành động / tư thế</text>
+<text x="570.0" y="290" text-anchor="middle" font-size="14" font-weight="400" style="fill:#405768" class="">MediaPipe trích xuất điểm khớp</text>
+<text x="570.0" y="309" text-anchor="middle" font-size="14" font-weight="400" style="fill:#405768" class="">Bộ nhận diện đánh giá điểm khớp</text>
+<polyline points="570,328 570,367" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="648" y="354" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">kết quả nhận diện</text>
+<rect x="405" y="367" width="330" height="67" rx="10" fill="#e9f7f2" stroke="#126656" stroke-width="1.35"/>
+<text x="570.0" y="392" text-anchor="middle" font-size="17" font-weight="670" style="fill:#182d39" class="">Xử lý chấm điểm</text>
+<text x="570.0" y="414" text-anchor="middle" font-size="14" font-weight="400" style="fill:#405768" class="">Áp dụng quy tắc của nội dung đang chạy</text>
+<rect x="791" y="367" width="275" height="67" rx="10" fill="#f2f6f8" stroke="#4b6271" stroke-width="1.35"/>
+<text x="928.5" y="392" text-anchor="middle" font-size="17" font-weight="670" style="fill:#182d39" class="">Quy tắc chấm điểm</text>
+<text x="928.5" y="414" text-anchor="middle" font-size="14" font-weight="400" style="fill:#405768" class="">Theo nội dung chơi</text>
+<polyline points="791,401 735,401" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="570,434 570,477" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="644" y="460" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">điểm đã cập nhật</text>
+<rect x="405" y="477" width="330" height="53" rx="10" fill="#f2f6f8" stroke="#4b6271" stroke-width="1.35"/>
+<text x="570.0" y="509.28" text-anchor="middle" font-size="17" font-weight="650" style="fill:#182d39" class="">Giao diện hiển thị điểm</text>
+</svg>

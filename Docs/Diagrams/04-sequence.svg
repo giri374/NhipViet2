@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1370" height="641" viewBox="0 105 1370 641" role="img" aria-labelledby="title desc">
+<title id="title">Biểu đồ tuần tự hệ thống</title><desc id="desc">Từ thao tác của người chơi đến khi điểm được cập nhật trên giao diện.</desc>
+<defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1 1 L8 5 L1 9" fill="none" stroke="#4b6271" stroke-width="1.5"/>
+            </marker>
+            <marker id="filled" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 1 L8 5 L0 9 Z" fill="#4b6271"/>
+            </marker>
+            <marker id="composition" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 5 L7 1 L14 5 L7 9 Z" fill="#4b6271"/>
+            </marker>
+        </defs>
+        <style>
+          text {font-family:"Segoe UI",Arial,sans-serif; fill:#182d39}
+          .mono {font-family:Consolas,"Courier New",monospace}
+          .label {paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}
+        </style>
+<rect x="0" y="0" width="1370" height="746" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.35"/>
+<rect x="17.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="100" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">Người chơi</text>
+<polyline points="100,169 100,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="202.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="285" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">Webcam</text>
+<polyline points="285,169 285,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="395.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="478" y="139.26" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">MediaPipe /</text>
+<text x="478" y="156.26" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">PoseLandmarkerRunner</text>
+<polyline points="478,169 478,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="593.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="676" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">PoseJointProvider</text>
+<polyline points="676,169 676,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="793.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="876" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">Bộ nhận diện</text>
+<polyline points="876,169 876,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="993.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="1076" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">Bộ chấm điểm</text>
+<polyline points="1076,169 1076,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="1187.0" y="117" width="166" height="52" rx="6" fill="#edf4ff" stroke="#254f85" stroke-width="1.35"/>
+<text x="1270" y="147.76" text-anchor="middle" font-size="14" font-weight="650" style="fill:#182d39" class="">Giao diện điểm</text>
+<polyline points="1270,169 1270,681" fill="none" stroke="#8699a4" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4"/>
+<rect x="30" y="186" width="1310" height="490" rx="0" fill="none" stroke="#81949f" stroke-width="1.35"/>
+<path d="M30 186 H75 V200 L66 209 H30 Z" fill="#f2f6f8" stroke="#81949f"/>
+<text x="38" y="202" text-anchor="start" font-size="13" font-weight="700" style="fill:#182d39" class="">loop</text>
+<text x="85" y="202" text-anchor="start" font-size="13" font-weight="650" style="fill:#182d39" class="label">[thu nhận và xử lý khung hình]</text>
+<polyline points="100,230 285,230" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="192.5" y="223" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Thực hiện hành động / tư thế</text>
+<polyline points="478,265 285,265" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="381.5" y="258" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Lấy khung hình</text>
+<polyline points="285,298 478,298" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="381.5" y="291" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Khung hình</text>
+<polyline points="478,331 507,331 507,353 478,353" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="516" y="343" text-anchor="start" font-size="13" font-weight="400" style="fill:#405768" class="label">Trích xuất điểm khớp</text>
+<polyline points="478,382 676,382" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="577.0" y="375" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">SubmitPoseResult(…)</text>
+<polyline points="676,421 876,421" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="776.0" y="414" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">PoseUpdated</text>
+<polyline points="876,459 676,459" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="776.0" y="452" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">TryGetImageJoint(…)</text>
+<polyline points="676,492 876,492" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="776.0" y="485" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Dữ liệu điểm khớp</text>
+<rect x="794" y="516" width="530" height="142" rx="0" fill="none" stroke="#81949f" stroke-width="1.35"/>
+<path d="M794 516 H839 V530 L830 539 H794 Z" fill="#f2f6f8" stroke="#81949f"/>
+<text x="802" y="532" text-anchor="start" font-size="13" font-weight="700" style="fill:#182d39" class="">opt</text>
+<text x="849" y="532" text-anchor="start" font-size="13" font-weight="650" style="fill:#182d39" class="label">[kết quả nhận diện được dùng để chấm điểm]</text>
+<polyline points="876,564 1076,564" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<text x="976.0" y="557" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Kết quả nhận diện</text>
+<polyline points="1076,592 1105,592 1105,614 1076,614" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="1114" y="604" text-anchor="start" font-size="13" font-weight="400" style="fill:#405768" class="label">Áp dụng quy tắc</text>
+<polyline points="1076,639 1270,639" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#filled)"/>
+<text x="1173.0" y="632" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">Hiển thị điểm đã cập nhật</text>
+</svg>

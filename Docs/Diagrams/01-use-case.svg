@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="744" viewBox="0 105 1400 744" role="img" aria-labelledby="title desc">
+<title id="title">Biểu đồ ca sử dụng</title><desc id="desc">Người chơi thực hiện hành động hoặc tư thế trước webcam và xem điểm của nội dung đang chạy.</desc>
+<defs>
+            <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M1 1 L8 5 L1 9" fill="none" stroke="#4b6271" stroke-width="1.5"/>
+            </marker>
+            <marker id="filled" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 1 L8 5 L0 9 Z" fill="#4b6271"/>
+            </marker>
+            <marker id="composition" markerWidth="15" markerHeight="10" refX="0" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+              <path d="M0 5 L7 1 L14 5 L7 9 Z" fill="#4b6271"/>
+            </marker>
+        </defs>
+        <style>
+          text {font-family:"Segoe UI",Arial,sans-serif; fill:#182d39}
+          .mono {font-family:Consolas,"Courier New",monospace}
+          .label {paint-order:stroke;stroke:white;stroke-width:5;stroke-linejoin:round}
+        </style>
+<rect x="0" y="0" width="1400" height="849" rx="0" fill="#ffffff" stroke="#ffffff" stroke-width="1.35"/>
+<rect x="230" y="119" width="958" height="626" rx="12" fill="#fcfdff" stroke="#a9bbc8" stroke-width="1.35"/>
+<text x="254" y="151" text-anchor="start" font-size="17" font-weight="750" style="fill:#182d39" class="">HỆ THỐNG NHỊP VIỆT</text>
+<circle cx="100" cy="196" r="10" fill="#ffffff" stroke="#182d39" stroke-width="1.5"/>
+<polyline points="100,206 100,235 86,255" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="80,220 120,220" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="100,235 114,255" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="100" y="278" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Người chơi</text>
+<circle cx="1291" cy="196" r="10" fill="#ffffff" stroke="#182d39" stroke-width="1.5"/>
+<polyline points="1291,206 1291,235 1277,255" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1271,220 1311,220" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1291,235 1305,255" fill="none" stroke="#182d39" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1291" y="278" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Webcam</text>
+<text x="1291" y="298" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="">«thiết bị»</text>
+<polyline points="120,220 178,220 178,222 270,222" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="178,220 178,660 270,660" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="1172,222 1271,222" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+<ellipse cx="420" cy="222" rx="150" ry="46" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="420" y="216.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Thực hiện hành động</text>
+<text x="420" y="237.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">hoặc tư thế để được chấm điểm</text>
+<ellipse cx="748" cy="222" rx="135" ry="46" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="748" y="216.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Nhận diện hành động</text>
+<text x="748" y="237.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">hoặc tư thế</text>
+<ellipse cx="1050" cy="222" rx="122" ry="43" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="1050" y="216.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Thu nhận khung hình</text>
+<text x="1050" y="237.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">từ webcam</text>
+<ellipse cx="748" cy="352" rx="144" ry="43" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="748" y="346.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Trích xuất và đánh giá</text>
+<text x="748" y="367.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">điểm khớp</text>
+<ellipse cx="420" cy="463" rx="125" ry="44" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="420" y="468.44" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Chấm điểm</text>
+<ellipse cx="748" cy="463" rx="144" ry="44" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="748" y="457.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Tính điểm theo quy tắc</text>
+<text x="748" y="478.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">của nội dung đang chạy</text>
+<ellipse cx="748" cy="602" rx="144" ry="44" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="748" y="596.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Cập nhật điểm</text>
+<text x="748" y="617.94" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">trên giao diện</text>
+<ellipse cx="420" cy="660" rx="150" ry="43" fill="#edf4ff" stroke="#254f85" stroke-width="1.5"/>
+<text x="420" y="665.44" text-anchor="middle" font-size="16" font-weight="650" style="fill:#182d39" class="">Xem điểm hiện tại</text>
+<polyline points="570,222 613,222" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="592" y="210" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">«include»</text>
+<polyline points="883,222 928,222" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="905" y="210" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">«include»</text>
+<polyline points="748,268 748,309" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="797" y="293" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">«include»</text>
+<polyline points="420,419 420,268" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="439" y="334" text-anchor="start" font-size="13" font-weight="650" style="fill:#405768" class="label">«extend»</text>
+<text x="439" y="354" text-anchor="start" font-size="14" font-weight="400" style="fill:#405768" class="label">[Đủ điều kiện chấm điểm]</text>
+<polyline points="545,463 604,463" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="575" y="450" text-anchor="middle" font-size="13" font-weight="550" style="fill:#405768" class="label">«include»</text>
+<polyline points="604,602 420,602 420,507" fill="none" stroke="#4b6271" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 4" marker-end="url(#arrow)"/>
+<text x="511" y="571" text-anchor="middle" font-size="13" font-weight="650" style="fill:#405768" class="label">«extend»</text>
+<text x="511" y="590" text-anchor="middle" font-size="14" font-weight="400" style="fill:#405768" class="label">[Điểm thay đổi]</text>
+<rect x="230" y="762" width="958" height="66" rx="8" fill="#f2f6f8" stroke="#d1dee6" stroke-width="1.35"/>
+<text x="245" y="786" text-anchor="start" font-size="14" font-weight="400" style="fill:#405768" class="">«include» chỉ bước được dùng trong ca sử dụng gốc. «extend» chỉ hành vi bổ sung khi điều kiện trong ngoặc vuông thỏa mãn.</text>
+<text x="245" y="808" text-anchor="start" font-size="14" font-weight="400" style="fill:#405768" class="">Nếu kết quả nhận diện chưa đủ điều kiện chấm, hệ thống tiếp tục nhận diện và giữ điểm hiện tại.</text>
+</svg>

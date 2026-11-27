@@ -1,0 +1,438 @@
+{
+  "version": 1,
+  "title": "Trong-Hoi-Trang-Ram-96BPM",
+  "audioFile": "Trong-Hoi-Trang-Ram-96BPM.wav",
+  "duration": 80,
+  "bpm": 96,
+  "lanes": 1,
+  "types": 2,
+  "notes": [
+    {
+      "time": 0.01,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 0.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 2.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 3.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 5.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 6.87,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 8.12,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 9.06,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 10,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 10.94,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 11.87,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 13.75,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 15,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 16.25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 17.19,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 18.75,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 19.69,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 20.62,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 21.87,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 22.97,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 23.82,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 26.25,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 27.19,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 28.12,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 29.69,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 30.62,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 31.25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 31.87,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 33.12,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 34.22,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 35,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 35.62,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 36.25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 36.87,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 37.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 38.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 39.69,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 40.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 41.87,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 43.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 45,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 45.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 47.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 48.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 50,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 50.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 52.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 53.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 55,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 55.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 57.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 58.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 59.69,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 60.62,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 61.25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 62.5,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 63.75,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 65,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 65.62,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 66.25,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 66.87,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 67.5,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 68.44,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 69.37,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 70,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 70.62,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 71.25,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 71.87,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 73.12,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 74.69,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 75.31,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 75.94,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 77.5,
+      "lane": 0,
+      "type": 0
+    },
+    {
+      "time": 78.44,
+      "lane": 0,
+      "type": 1
+    },
+    {
+      "time": 79.37,
+      "lane": 0,
+      "type": 0
+    }
+  ],
+  "sections": [
+    {
+      "start": 30,
+      "end": 32
+    },
+    {
+      "start": 35,
+      "end": 38
+    },
+    {
+      "start": 60,
+      "end": 62
+    },
+    {
+      "start": 65,
+      "end": 68
+    },
+    {
+      "start": 70,
+      "end": 72
+    },
+    {
+      "start": 75,
+      "end": 77
+    }
+  ],
+  "generator": {
+    "enabled": false,
+    "randomize": false,
+    "transition": "step",
+    "points": [
+      {
+        "time": 0,
+        "factor": 1
+      },
+      {
+        "time": 5,
+        "factor": 2
+      }
+    ],
+    "spacing": 0.8
+  }
+}
