@@ -101,15 +101,18 @@ namespace Mediapipe.Unity.Sample
 #endif
     }
 
-    private void OnApplicationQuit()
+    private void OnDisable()
     {
+      StopAllCoroutines();
+      isFinished = false;
+
+      if (!_isGlogInitialized)
+        return;
+
+      // Native logging survives an Editor assembly reload even though this instance's fields do not.
+      _isGlogInitialized = false;
       GpuManager.Shutdown();
-
-      if (_isGlogInitialized)
-      {
-        Glog.Shutdown();
-      }
-
+      Glog.Shutdown();
       Protobuf.ResetLogHandler();
     }
   }

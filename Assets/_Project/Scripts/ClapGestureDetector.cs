@@ -19,6 +19,8 @@ public sealed class ClapGestureDetector : MonoBehaviour
     [SerializeField, Min(0.1f)] private float fingerReleaseRatio = 0.48f;
     [Tooltip("Seconds between claps while the fingertips remain close.")]
     [SerializeField, Min(0.05f)] private float repeatInterval = 0.5f;
+    [Tooltip("Keep emitting claps while the hands stay together.")]
+    [SerializeField] private bool repeatWhileHeld = true;
 
     private PoseJointProvider provider;
     private bool fingersTogether;
@@ -84,7 +86,7 @@ public sealed class ClapGestureDetector : MonoBehaviour
         if (repeatStartedAt < 0)
             repeatStartedAt = timestamp;
 
-        if (fingersTogether && timestamp - repeatStartedAt < repeatInterval * 1000f)
+        if (fingersTogether && (!repeatWhileHeld || timestamp - repeatStartedAt < repeatInterval * 1000f))
             return;
 
         fingersTogether = true;
