@@ -26,8 +26,11 @@ namespace NhipViet.LanternRun
         [SerializeField, Min(1f)] private float laneChangeSpeed = 11f;
 
         private RunState state;
+        private Vector3 riderStartPosition;
+        private Vector3 cameraStartPosition;
         private Quaternion rotorRotation;
         private float rotorAngle;
+        private float crossingZ;
         private int lane;
         private int drums;
         private float distance;
@@ -36,7 +39,10 @@ namespace NhipViet.LanternRun
 
         private void Awake()
         {
+            riderStartPosition = rider.localPosition;
+            cameraStartPosition = chaseCamera.localPosition;
             rotorRotation = rotor.localRotation;
+            crossingZ = track.transform.InverseTransformPoint(rotor.position).z;
             track.ResetTrack();
             UpdateLighting();
             hud.SetRun(0, 0, 0f);
@@ -88,17 +94,17 @@ namespace NhipViet.LanternRun
 
             Vector3 position = rider.localPosition;
             float startX = position.x;
-            position.x = Mathf.MoveTowards(startX, track.LaneX(lane), laneChangeSpeed * delta);
+            position.x = Mathf.MoveTowards(startX, riderStartPosition.x + track.LaneX(lane), laneChangeSpeed * delta);
             rider.localPosition = position;
-            rider.localRotation = Quaternion.Euler(0f, 0f, (startX - position.x) * 32f);
             var cameraPosition = chaseCamera.localPosition;
-            cameraPosition.x = Mathf.Lerp(cameraPosition.x, position.x * 0.24f, 1f - Mathf.Exp(-6f * delta));
+            float cameraTargetX = cameraStartPosition.x + (position.x - riderStartPosition.x) * 0.24f;
+            cameraPosition.x = Mathf.Lerp(cameraPosition.x, cameraTargetX, 1f - Mathf.Exp(-6f * delta));
             chaseCamera.localPosition = cameraPosition;
             rotorAngle = Mathf.Repeat(rotorAngle + travel * 37f, 360f);
             rotor.localRotation = rotorRotation * Quaternion.AngleAxis(rotorAngle, Vector3.up);
             UpdateLighting();
 
-            bool clear = track.Advance(travel, startX, position.x, out int collected);
+            bool clear = track.Advance(travel, startX, position.x, crossingZ, out int collected);
             drums += collected;
             distance += travel;
             hud.SetRun(drums, Mathf.FloorToInt(distance), charge);
@@ -125,11 +131,8 @@ namespace NhipViet.LanternRun
                 charge = 0f;
                 rotorAngle = 0f;
                 rotor.localRotation = rotorRotation;
-                rider.localPosition = Vector3.zero;
-                rider.localRotation = Quaternion.identity;
-                var cameraPosition = chaseCamera.localPosition;
-                cameraPosition.x = 0f;
-                chaseCamera.localPosition = cameraPosition;
+                rider.localPosition = riderStartPosition;
+                chaseCamera.localPosition = cameraStartPosition;
                 track.ResetTrack();
                 UpdateLighting();
                 hud.SetRun(0, 0, 0f);

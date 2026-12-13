@@ -41,7 +41,7 @@ namespace NhipViet.LanternRun
         }
 
         // Returns false on impact and counts all drums reached in this step.
-        public bool Advance(float travel, float startX, float endX, out int collected)
+        public bool Advance(float travel, float startX, float endX, float crossingZ, out int collected)
         {
             collected = 0;
             foreach (var tile in roadTiles)
@@ -59,9 +59,9 @@ namespace NhipViet.LanternRun
                 float nextZ = previousZ - travel;
                 row.Root.localPosition = new Vector3(0f, 0f, nextZ);
 
-                if (previousZ > 0f && nextZ <= 0f)
+                if (previousZ > crossingZ && nextZ <= crossingZ)
                 {
-                    float crossingX = Mathf.Lerp(startX, endX, previousZ / travel);
+                    float crossingX = Mathf.Lerp(startX, endX, (previousZ - crossingZ) / travel);
                     if (row.Rock.gameObject.activeSelf &&
                         Mathf.Abs(crossingX - row.Rock.localPosition.x) <= rockReach)
                         return false;
