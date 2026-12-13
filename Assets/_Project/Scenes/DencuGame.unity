@@ -12669,6 +12669,8 @@ MonoBehaviour:
   hud: {fileID: 1187274434}
   rider: {fileID: 281740776}
   rotor: {fileID: 363688712}
+  wheel: {fileID: 1929916362}
+  wheelRadius: 0.12675
   chaseCamera: {fileID: 542446940}
   lanternGlow: {fileID: 812070975}
   roadBeam: {fileID: 151159559}

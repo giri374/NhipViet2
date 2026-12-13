@@ -15,6 +15,8 @@ namespace NhipViet.LanternRun
         [SerializeField] private LanternRunHud hud;
         [SerializeField] private Transform rider;
         [SerializeField] private Transform rotor;
+        [SerializeField] private Transform wheel;
+        [SerializeField, Min(0.01f)] private float wheelRadius = 0.12675f;
         [SerializeField] private Transform chaseCamera;
         [SerializeField] private Light lanternGlow;
         [SerializeField] private Light roadBeam;
@@ -28,9 +30,15 @@ namespace NhipViet.LanternRun
         private RunState state;
         private Vector3 riderStartPosition;
         private Vector3 cameraStartPosition;
+        private Vector3 wheelOffset;
+        private Vector3 wheelTrackOrigin;
+        private Quaternion riderStartRotation;
         private Quaternion rotorRotation;
+        private Quaternion wheelStartRotation;
         private float rotorAngle;
-        private float crossingZ;
+        private float wheelAngle;
+        private float laneOffset;
+        private float lateralVelocity;
         private int lane;
         private int drums;
         private float distance;
@@ -40,9 +48,12 @@ namespace NhipViet.LanternRun
         private void Awake()
         {
             riderStartPosition = rider.localPosition;
+            riderStartRotation = rider.localRotation;
             cameraStartPosition = chaseCamera.localPosition;
             rotorRotation = rotor.localRotation;
-            crossingZ = track.transform.InverseTransformPoint(rotor.position).z;
+            wheelStartRotation = wheel.localRotation;
+            wheelOffset = rider.parent.InverseTransformPoint(wheel.position) - riderStartPosition;
+            wheelTrackOrigin = track.transform.InverseTransformPoint(wheel.position);
             track.ResetTrack();
             UpdateLighting();
             hud.SetRun(0, 0, 0f);
@@ -88,23 +99,29 @@ namespace NhipViet.LanternRun
             // Keep lane motion and crossings stable through a slow frame.
             float delta = Mathf.Min(Time.deltaTime, 0.05f);
             charge = Mathf.MoveTowards(charge, 0f, delta / boostDuration);
-            float travel = Mathf.Lerp(speeds.x, speeds.y, charge) * delta;
+            float speed = Mathf.Lerp(speeds.x, speeds.y, charge);
+            float travel = speed * delta;
             if (travel <= 0f)
                 return;
 
-            Vector3 position = rider.localPosition;
-            float startX = position.x;
-            position.x = Mathf.MoveTowards(startX, riderStartPosition.x + track.LaneX(lane), laneChangeSpeed * delta);
-            rider.localPosition = position;
+            float previousOffset = laneOffset;
+            UpdateSteering(speed, delta);
+
+            float sideTravel = laneOffset - previousOffset;
+            float wheelTravel = Mathf.Sqrt(travel * travel + sideTravel * sideTravel);
+            wheelAngle = Mathf.Repeat(wheelAngle + wheelTravel / wheelRadius * Mathf.Rad2Deg, 360f);
+            wheel.localRotation = wheelStartRotation * Quaternion.AngleAxis(wheelAngle, Vector3.up);
+
             var cameraPosition = chaseCamera.localPosition;
-            float cameraTargetX = cameraStartPosition.x + (position.x - riderStartPosition.x) * 0.24f;
+            float cameraTargetX = cameraStartPosition.x + laneOffset * 0.24f;
             cameraPosition.x = Mathf.Lerp(cameraPosition.x, cameraTargetX, 1f - Mathf.Exp(-6f * delta));
             chaseCamera.localPosition = cameraPosition;
             rotorAngle = Mathf.Repeat(rotorAngle + travel * 37f, 360f);
             rotor.localRotation = rotorRotation * Quaternion.AngleAxis(rotorAngle, Vector3.up);
             UpdateLighting();
 
-            bool clear = track.Advance(travel, startX, position.x, crossingZ, out int collected);
+            bool clear = track.Advance(travel, wheelTrackOrigin.x + previousOffset,
+                wheelTrackOrigin.x + laneOffset, wheelTrackOrigin.z, out int collected);
             drums += collected;
             distance += travel;
             hud.SetRun(drums, Mathf.FloorToInt(distance), charge);
@@ -129,9 +146,14 @@ namespace NhipViet.LanternRun
                 drums = 0;
                 distance = 0f;
                 charge = 0f;
+                laneOffset = 0f;
+                lateralVelocity = 0f;
                 rotorAngle = 0f;
+                wheelAngle = 0f;
                 rotor.localRotation = rotorRotation;
+                wheel.localRotation = wheelStartRotation;
                 rider.localPosition = riderStartPosition;
+                rider.localRotation = riderStartRotation;
                 chaseCamera.localPosition = cameraStartPosition;
                 track.ResetTrack();
                 UpdateLighting();
@@ -165,6 +187,24 @@ namespace NhipViet.LanternRun
         {
             if (state == RunState.Running)
                 lane = Mathf.Clamp(lane + direction, -1, 1);
+        }
+
+        private void UpdateSteering(float speed, float delta)
+        {
+            float targetOffset = track.LaneX(lane);
+            laneOffset = Mathf.SmoothDamp(laneOffset, targetOffset, ref lateralVelocity,
+                0.21f, Mathf.Min(laneChangeSpeed, speed), delta);
+            if (Mathf.Abs(targetOffset - laneOffset) < 0.01f && Mathf.Abs(lateralVelocity) < 0.1f)
+            {
+                laneOffset = targetOffset;
+                lateralVelocity = 0f;
+            }
+
+            float heading = Mathf.Atan2(lateralVelocity, speed) * Mathf.Rad2Deg;
+            Quaternion turn = Quaternion.AngleAxis(heading, Vector3.up);
+            rider.localRotation = turn * riderStartRotation;
+            // Hold the wheel on its path while the rod swings around it.
+            rider.localPosition = riderStartPosition + Vector3.right * laneOffset + (wheelOffset - turn * wheelOffset);
         }
 
         private void UpdateLighting()
