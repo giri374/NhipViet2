@@ -26,7 +26,6 @@ namespace NhipViet.UI
         [SerializeField] private UnityEngine.UI.Image lightTick;
         [SerializeField] private UnityEngine.UI.Image progress;
         [SerializeField] private TMP_Text status;
-        [SerializeField] private UnityEngine.UI.Button continueButton;
         [SerializeField] private UnityEngine.UI.Button retryButton;
 
         private WebCamTexture webcam;
@@ -34,8 +33,6 @@ namespace NhipViet.UI
         private PoseLandmarker landmarker;
         private PoseLandmarkerResult poseResult;
         private Coroutine cameraCheck;
-
-        public bool IsReady => isActiveAndEnabled && continueButton.interactable;
 
         private void OnEnable() => Retry();
 
@@ -45,7 +42,6 @@ namespace NhipViet.UI
         {
             StopCamera();
             retryButton.gameObject.SetActive(false);
-            continueButton.gameObject.SetActive(true);
             UpdateChecks(false, false, false, "Đang mở camera…");
             cameraCheck = StartCoroutine(CheckCamera());
         }
@@ -53,7 +49,8 @@ namespace NhipViet.UI
         public void ShowSceneUnavailable()
         {
             StopCamera();
-            ShowError("Màn chơi chưa có trong danh sách scene của bản build.");
+            retryButton.gameObject.SetActive(false);
+            UpdateChecks(false, false, false, "Màn chơi chưa có trong danh sách scene của bản build.");
         }
 
         private IEnumerator CheckCamera()
@@ -233,14 +230,12 @@ namespace NhipViet.UI
             poseTick.enabled = poseInFrame;
             lightTick.enabled = enoughLight;
             progress.fillAmount = ((connected ? 1 : 0) + (poseInFrame ? 1 : 0) + (enoughLight ? 1 : 0)) / 3f;
-            continueButton.interactable = connected && poseInFrame && enoughLight;
             status.text = message;
         }
 
         private void ShowError(string message)
         {
             UpdateChecks(false, false, false, message);
-            continueButton.gameObject.SetActive(false);
             retryButton.gameObject.SetActive(true);
         }
 
@@ -253,7 +248,6 @@ namespace NhipViet.UI
             }
 
             ReleaseCamera();
-            continueButton.interactable = false;
         }
 
         private void ReleaseCamera()

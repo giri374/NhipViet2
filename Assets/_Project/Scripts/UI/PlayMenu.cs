@@ -34,7 +34,7 @@ namespace NhipViet.UI
 
         public void ContinueToLevel()
         {
-            if (string.IsNullOrEmpty(selectedScene) || !cameraCheckPopup.IsReady)
+            if (string.IsNullOrEmpty(selectedScene) || !cameraCheckPopup.isActiveAndEnabled)
                 return;
 
             if (!Application.CanStreamedLevelBeLoaded(selectedScene))
