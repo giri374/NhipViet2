@@ -12,9 +12,11 @@ namespace NhipViet.LanternRun
             public Transform Root;
             public Transform Drum;
             public Transform Rock;
+            public BoxCollider RockCollider { get; set; }
         }
 
         private const float FirstRow = 6f;
+        private const float LanternReach = 0.74f;
 
         [SerializeField] private Transform[] roadTiles;
         [SerializeField] private Row[] rows;
@@ -22,7 +24,6 @@ namespace NhipViet.LanternRun
         [SerializeField, Min(2f)] private float rowSpacing = 5.2f;
         [SerializeField, Min(0.5f)] private float laneSpacing = 2.65f;
         [SerializeField, Min(0.1f)] private float drumReach = 0.68f;
-        [SerializeField, Min(0.1f)] private float rockReach = 0.78f;
 
         private int nextPattern;
         private int trailLane;
@@ -37,13 +38,21 @@ namespace NhipViet.LanternRun
                 roadTiles[i].localPosition = new Vector3(0f, 0f, (i - 1) * tileLength);
 
             for (int i = 0; i < rows.Length; i++)
+            {
+                rows[i].RockCollider ??= rows[i].Rock.GetComponent<BoxCollider>();
                 PlaceRow(rows[i], FirstRow + i * rowSpacing);
+            }
         }
 
         // Returns false on impact and counts all drums reached in this step.
-        public bool Advance(float travel, float startX, float endX, float crossingZ, out int collected)
+        public bool Advance(float travel, float startX, float endX, float crossingZ,
+            out float stepFraction, out int collected)
         {
             collected = 0;
+            bool hit = SweepRocks(travel, startX, endX, crossingZ, out stepFraction);
+            travel *= stepFraction;
+            endX = Mathf.Lerp(startX, endX, stepFraction);
+
             foreach (var tile in roadTiles)
             {
                 var position = tile.localPosition;
@@ -62,10 +71,6 @@ namespace NhipViet.LanternRun
                 if (previousZ > crossingZ && nextZ <= crossingZ)
                 {
                     float crossingX = Mathf.Lerp(startX, endX, (previousZ - crossingZ) / travel);
-                    if (row.Rock.gameObject.activeSelf &&
-                        Mathf.Abs(crossingX - row.Rock.localPosition.x) <= rockReach)
-                        return false;
-
                     if (Mathf.Abs(crossingX - row.Drum.localPosition.x) <= drumReach)
                     {
                         row.Drum.gameObject.SetActive(false);
@@ -77,7 +82,44 @@ namespace NhipViet.LanternRun
                     PlaceRow(row, nextZ + rowSpacing * rows.Length);
             }
 
-            return true;
+            return !hit;
+        }
+
+        private bool SweepRocks(float travel, float startX, float endX, float crossingZ, out float stepFraction)
+        {
+            Vector3 origin = transform.TransformPoint(new Vector3(startX, 0f, crossingZ));
+            Vector3 step = transform.TransformVector(new Vector3(endX - startX, 0f, travel));
+            float stepLength = step.magnitude;
+            float nearest = stepLength;
+            bool hit = false;
+            var ray = new Ray(origin, step.normalized);
+
+            foreach (var row in rows)
+            {
+                var rock = row.RockCollider;
+                if (!rock || !rock.enabled || !row.Rock.gameObject.activeInHierarchy)
+                    continue;
+
+                // Rock roots stay aligned with the track as their model variants rotate under them.
+                // Read the collider's current transform directly because the track moves outside FixedUpdate.
+                Vector3 center = rock.transform.TransformPoint(rock.center);
+                Vector3 size = Vector3.Scale(rock.size, rock.transform.lossyScale);
+                var footprint = new Bounds(new Vector3(center.x, origin.y, center.z),
+                    new Vector3(size.x + 2f * LanternReach, 1f, size.z + 2f * LanternReach));
+
+                float contact = 0f;
+                if (!footprint.Contains(origin) && !footprint.IntersectRay(ray, out contact))
+                    continue;
+
+                if (contact <= nearest)
+                {
+                    nearest = contact;
+                    hit = true;
+                }
+            }
+
+            stepFraction = nearest / stepLength;
+            return hit;
         }
 
         private void PlaceRow(Row row, float z)

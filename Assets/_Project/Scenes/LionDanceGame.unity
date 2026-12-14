@@ -8019,7 +8019,7 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls: []
   m_FontData:
-    m_Font: {fileID: 12800000, guid: f0d27deb7390d5a439828fd7dcbb8e6c, type: 3}
+    m_Font: {fileID: 12800000, guid: 79ccda99e0d3caa42863b4e9648e832a, type: 3}
     m_FontSize: 49
     m_FontStyle: 0
     m_BestFit: 1

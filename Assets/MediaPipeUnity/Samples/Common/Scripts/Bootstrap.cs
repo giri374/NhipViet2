@@ -55,12 +55,11 @@ namespace Mediapipe.Unity.Sample
           {
 #if UNITY_EDITOR
             AssetLoader.Provide(new LocalResourceManager());
-            break;
 #else
-            Debug.LogError("LocalResourceManager is only supported on UnityEditor." +
-              "To avoid this error, consider switching to the StreamingAssetsResourceManager and copying the required resources under StreamingAssets, for example.");
-            yield break;
+            // The build processor ships the project pose model via StreamingAssets.
+            AssetLoader.Provide(new StreamingAssetsResourceManager());
 #endif
+            break;
           }
         default:
           {

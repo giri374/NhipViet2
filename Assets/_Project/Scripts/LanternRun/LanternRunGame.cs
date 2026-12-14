@@ -105,7 +105,16 @@ namespace NhipViet.LanternRun
                 return;
 
             float previousOffset = laneOffset;
-            UpdateSteering(speed, delta);
+            float previousVelocity = lateralVelocity;
+            UpdateLaneOffset(speed, delta);
+
+            bool clear = track.Advance(travel, wheelTrackOrigin.x + previousOffset,
+                wheelTrackOrigin.x + laneOffset, wheelTrackOrigin.z, out float stepFraction, out int collected);
+            travel *= stepFraction;
+            delta *= stepFraction;
+            laneOffset = Mathf.Lerp(previousOffset, laneOffset, stepFraction);
+            lateralVelocity = Mathf.Lerp(previousVelocity, lateralVelocity, stepFraction);
+            ApplySteering(speed);
 
             float sideTravel = laneOffset - previousOffset;
             float wheelTravel = Mathf.Sqrt(travel * travel + sideTravel * sideTravel);
@@ -120,8 +129,6 @@ namespace NhipViet.LanternRun
             rotor.localRotation = rotorRotation * Quaternion.AngleAxis(rotorAngle, Vector3.up);
             UpdateLighting();
 
-            bool clear = track.Advance(travel, wheelTrackOrigin.x + previousOffset,
-                wheelTrackOrigin.x + laneOffset, wheelTrackOrigin.z, out int collected);
             drums += collected;
             distance += travel;
             hud.SetRun(drums, Mathf.FloorToInt(distance), charge);
@@ -189,7 +196,7 @@ namespace NhipViet.LanternRun
                 lane = Mathf.Clamp(lane + direction, -1, 1);
         }
 
-        private void UpdateSteering(float speed, float delta)
+        private void UpdateLaneOffset(float speed, float delta)
         {
             float targetOffset = track.LaneX(lane);
             laneOffset = Mathf.SmoothDamp(laneOffset, targetOffset, ref lateralVelocity,
@@ -199,7 +206,10 @@ namespace NhipViet.LanternRun
                 laneOffset = targetOffset;
                 lateralVelocity = 0f;
             }
+        }
 
+        private void ApplySteering(float speed)
+        {
             float heading = Mathf.Atan2(lateralVelocity, speed) * Mathf.Rad2Deg;
             Quaternion turn = Quaternion.AngleAxis(heading, Vector3.up);
             rider.localRotation = turn * riderStartRotation;

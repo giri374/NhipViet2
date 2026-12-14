@@ -6,8 +6,23 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
+    path: Assets/_Project/Scenes/Menu.unity
+    guid: b03483113beeb674ca17e16a0d54bc6f
+  - enabled: 1
     path: Assets/_Project/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 1
+    path: Assets/_Project/Scenes/LionDanceGame.unity
+    guid: e5aa5c08ca796b64c84f9822a87c8e7f
+  - enabled: 1
+    path: Assets/_Project/Scenes/DrumGame.unity
+    guid: 9ac6c4d3cf686f14e844daa6c8bf3258
+  - enabled: 1
+    path: Assets/_Project/Scenes/FlappyLantern.unity
+    guid: 425259ba59cc04f4d8a5c8d0cc3b9d3d
+  - enabled: 1
+    path: Assets/_Project/Scenes/DencuGame.unity
+    guid: 0c36ff5d125c57f4699e9e0116c0e623
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0
