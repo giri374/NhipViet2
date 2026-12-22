@@ -44,20 +44,13 @@ namespace NhipViet.LanternRun
                 !Read(Joint.RightShoulder, out var rightShoulder) ||
                 !Read(Joint.LeftHip, out var leftHip) ||
                 !Read(Joint.RightHip, out var rightHip))
-            {
-                previousSample = float.NegativeInfinity;
-                centered = false;
                 return;
-            }
 
             Vector2 torso = (leftShoulder + rightShoulder - leftHip - rightHip) * 0.5f;
             if (torso.y > -0.05f)
-            {
-                previousSample = float.NegativeInfinity;
-                centered = false;
                 return;
-            }
 
+            // Skip unreliable samples and reset steering only after the tracking timeout.
             bool wasTracking = Tracking;
             if (!wasTracking)
                 centered = false;

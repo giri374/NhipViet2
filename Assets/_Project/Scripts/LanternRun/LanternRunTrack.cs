@@ -13,6 +13,9 @@ namespace NhipViet.LanternRun
             public Transform Drum;
             public Transform Rock;
             public BoxCollider RockCollider { get; set; }
+#if UNITY_EDITOR
+            public bool HasRock { get; set; }
+#endif
         }
 
         private const float FirstRow = 6f;
@@ -25,6 +28,13 @@ namespace NhipViet.LanternRun
         [SerializeField, Min(0.5f)] private float laneSpacing = 2.65f;
         [SerializeField, Min(0.1f)] private float drumReach = 0.68f;
 
+#if UNITY_EDITOR
+        [Header("Dev Testing")]
+        [SerializeField, Tooltip("Bật hoặc tắt đá và va chạm trong Unity Editor.")]
+        private bool enableObstacles = true;
+        private bool appliedObstacleSetting;
+#endif
+
         private int nextPattern;
         private int trailLane;
 
@@ -32,6 +42,9 @@ namespace NhipViet.LanternRun
 
         public void ResetTrack()
         {
+#if UNITY_EDITOR
+            appliedObstacleSetting = enableObstacles;
+#endif
             nextPattern = 0;
             trailLane = 0;
             for (int i = 0; i < roadTiles.Length; i++)
@@ -48,6 +61,9 @@ namespace NhipViet.LanternRun
         public bool Advance(float travel, float startX, float endX, float crossingZ,
             out float stepFraction, out int collected)
         {
+#if UNITY_EDITOR
+            ApplyObstacleSetting();
+#endif
             collected = 0;
             bool hit = SweepRocks(travel, startX, endX, crossingZ, out stepFraction);
             travel *= stepFraction;
@@ -139,9 +155,28 @@ namespace NhipViet.LanternRun
                 int rockLane = nextPattern == 2 ? 0 : (trailLane + UnityEngine.Random.Range(2, 4)) % 3 - 1;
                 SetLane(row.Rock, rockLane);
             }
+#if UNITY_EDITOR
+            row.HasRock = hasRock;
+            hasRock &= enableObstacles;
+#endif
             row.Rock.gameObject.SetActive(hasRock);
             nextPattern++;
         }
+
+#if UNITY_EDITOR
+        // Apply Inspector edits while the run is waiting or paused, too.
+        private void LateUpdate() => ApplyObstacleSetting();
+
+        private void ApplyObstacleSetting()
+        {
+            if (appliedObstacleSetting == enableObstacles)
+                return;
+
+            appliedObstacleSetting = enableObstacles;
+            foreach (var row in rows)
+                row.Rock.gameObject.SetActive(enableObstacles && row.HasRock);
+        }
+#endif
 
         private void SetLane(Transform target, int lane)
         {
