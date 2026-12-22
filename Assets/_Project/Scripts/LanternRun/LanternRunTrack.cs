@@ -11,7 +11,9 @@ namespace NhipViet.LanternRun
         {
             public Transform Root;
             public Transform Drum;
+            public Transform Mooncake;
             public Transform Rock;
+            public Transform ActivePickup { get; set; }
             public BoxCollider RockCollider { get; set; }
 #if UNITY_EDITOR
             public bool HasRock { get; set; }
@@ -20,13 +22,28 @@ namespace NhipViet.LanternRun
 
         private const float FirstRow = 6f;
         private const float LanternReach = 0.74f;
+        private const float EarlyLaneChangeChance = 0.15f;
 
         [SerializeField] private Transform[] roadTiles;
         [SerializeField] private Row[] rows;
         [SerializeField, Min(1f)] private float tileLength = 10f;
         [SerializeField, Min(2f)] private float rowSpacing = 5.2f;
         [SerializeField, Min(0.5f)] private float laneSpacing = 2.65f;
-        [SerializeField, Min(0.1f)] private float drumReach = 0.68f;
+        [UnityEngine.Serialization.FormerlySerializedAs("drumReach")]
+        [SerializeField, Min(0.1f)] private float pickupReach = 0.68f;
+
+        [Header("Spawn Settings")]
+        [SerializeField, Range(0f, 1f), Tooltip("Tỷ lệ trung bình của trống bỏi trong chuỗi vật phẩm.")]
+        private float drumChance = 0.25f;
+        [SerializeField, Range(0f, 1f), Tooltip("Tỷ lệ mỗi hàng có đá ở độ khó tối đa.")]
+        private float obstacleChance = 0.3f;
+        [SerializeField, Min(1), Tooltip("Số hàng đầu tiên không có vật cản.")]
+        private int openingRowsWithoutObstacles = 4;
+        [SerializeField, Min(1f), Tooltip("Độ dài đoạn đường tăng dần độ khó, tính từ hàng đầu tiên.")]
+        private float difficultyRampDistance = 120f;
+        [SerializeField, Range(EarlyLaneChangeChance, 1f)]
+        [Tooltip("Tỷ lệ vật phẩm đổi sang làn liền kề ở độ khó tối đa, nếu có làn an toàn.")]
+        private float fullDifficultyLaneChangeChance = 0.65f;
 
 #if UNITY_EDITOR
         [Header("Dev Testing")]
@@ -35,8 +52,12 @@ namespace NhipViet.LanternRun
         private bool appliedObstacleSetting;
 #endif
 
-        private int nextPattern;
+        private int nextRowIndex;
         private int trailLane;
+        private int? previousRockLane;
+        private bool previousRowChangedLane;
+        private float drumCredit;
+        private float drumThreshold;
 
         public float LaneX(int lane) => lane * laneSpacing;
 
@@ -45,8 +66,12 @@ namespace NhipViet.LanternRun
 #if UNITY_EDITOR
             appliedObstacleSetting = enableObstacles;
 #endif
-            nextPattern = 0;
+            nextRowIndex = 0;
             trailLane = 0;
+            previousRockLane = null;
+            previousRowChangedLane = false;
+            drumCredit = 0.5f;
+            drumThreshold = RandomDrumThreshold();
             for (int i = 0; i < roadTiles.Length; i++)
                 roadTiles[i].localPosition = new Vector3(0f, 0f, (i - 1) * tileLength);
 
@@ -57,14 +82,15 @@ namespace NhipViet.LanternRun
             }
         }
 
-        // Returns false on impact and counts all drums reached in this step.
+        // Returns false on impact and reports total pickups and the drums among them.
         public bool Advance(float travel, float startX, float endX, float crossingZ,
-            out float stepFraction, out int collected)
+            out float stepFraction, out int collected, out int collectedDrums)
         {
 #if UNITY_EDITOR
             ApplyObstacleSetting();
 #endif
             collected = 0;
+            collectedDrums = 0;
             bool hit = SweepRocks(travel, startX, endX, crossingZ, out stepFraction);
             travel *= stepFraction;
             endX = Mathf.Lerp(startX, endX, stepFraction);
@@ -84,13 +110,16 @@ namespace NhipViet.LanternRun
                 float nextZ = previousZ - travel;
                 row.Root.localPosition = new Vector3(0f, 0f, nextZ);
 
-                if (previousZ > crossingZ && nextZ <= crossingZ)
+                var pickup = row.ActivePickup;
+                if (pickup && pickup.gameObject.activeSelf && previousZ > crossingZ && nextZ <= crossingZ)
                 {
                     float crossingX = Mathf.Lerp(startX, endX, (previousZ - crossingZ) / travel);
-                    if (Mathf.Abs(crossingX - row.Drum.localPosition.x) <= drumReach)
+                    if (Mathf.Abs(crossingX - pickup.localPosition.x) <= pickupReach)
                     {
-                        row.Drum.gameObject.SetActive(false);
+                        pickup.gameObject.SetActive(false);
                         collected++;
+                        if (pickup == row.Drum)
+                            collectedDrums++;
                     }
                 }
 
@@ -141,27 +170,74 @@ namespace NhipViet.LanternRun
         private void PlaceRow(Row row, float z)
         {
             row.Root.localPosition = new Vector3(0f, 0f, z);
-            bool hasRock = nextPattern >= 2 && nextPattern % 4 != 3;
-            if (nextPattern == 2)
-                trailLane = -1;
-            else if (nextPattern > 3 && nextPattern % 2 == 0)
-                trailLane = Mathf.Clamp(trailLane + (UnityEngine.Random.value < 0.5f ? -1 : 1), -1, 1);
+            float difficulty = Mathf.Clamp01(nextRowIndex * rowSpacing / difficultyRampDistance);
+            int previousLane = trailLane;
+            trailLane = ChoosePickupLane(difficulty);
+            previousRowChangedLane = trailLane != previousLane;
 
-            SetLane(row.Drum, trailLane);
-            row.Drum.gameObject.SetActive(true);
+            bool useDrum = !row.Mooncake || ShouldSpawnDrum();
+            row.ActivePickup = useDrum ? row.Drum : row.Mooncake;
+            SetLane(row.ActivePickup, trailLane);
+            row.Drum.gameObject.SetActive(useDrum);
+            if (row.Mooncake)
+                row.Mooncake.gameObject.SetActive(!useDrum);
+
+            bool hasRock = nextRowIndex >= openingRowsWithoutObstacles &&
+                Roll(obstacleChance * Mathf.Lerp(0.5f, 1f, difficulty));
+            previousRockLane = null;
             if (hasRock)
             {
-                // With the opening rock in the middle, the drums demonstrate the safe lane.
-                int rockLane = nextPattern == 2 ? 0 : (trailLane + UnityEngine.Random.Range(2, 4)) % 3 - 1;
+                // A turn needs both the approach lane and the destination lane clear.
+                int rockLane = previousRowChangedLane
+                    ? -(trailLane + previousLane)
+                    : (trailLane + UnityEngine.Random.Range(2, 4)) % 3 - 1;
                 SetLane(row.Rock, rockLane);
+                previousRockLane = rockLane;
             }
 #if UNITY_EDITOR
             row.HasRock = hasRock;
             hasRock &= enableObstacles;
 #endif
             row.Rock.gameObject.SetActive(hasRock);
-            nextPattern++;
+            nextRowIndex++;
         }
+
+        private int ChoosePickupLane(float difficulty)
+        {
+            // Start in the middle and allow time to return upright after each turn.
+            if (nextRowIndex < 2 || previousRowChangedLane ||
+                !Roll(Mathf.Lerp(EarlyLaneChangeChance, fullDifficultyLaneChangeChance, difficulty)))
+                return trailLane;
+
+            bool canTurnLeft = trailLane > -1 && previousRockLane != trailLane - 1;
+            bool canTurnRight = trailLane < 1 && previousRockLane != trailLane + 1;
+            if (canTurnLeft && canTurnRight)
+                return trailLane + (Roll(0.5f) ? -1 : 1);
+            if (canTurnLeft)
+                return trailLane - 1;
+            return canTurnRight ? trailLane + 1 : trailLane;
+        }
+
+        private bool ShouldSpawnDrum()
+        {
+            if (drumChance >= 1f)
+                return true;
+            if (drumChance <= 0f || nextRowIndex == 0)
+                return false;
+
+            // Carry the remainder forward so randomized spacing keeps the configured average.
+            drumCredit += drumChance;
+            if (drumCredit < drumThreshold)
+                return false;
+
+            drumCredit -= 1f;
+            drumThreshold = RandomDrumThreshold();
+            return true;
+        }
+
+        private static float RandomDrumThreshold() => UnityEngine.Random.Range(0.75f, 1.25f);
+
+        private static bool Roll(float chance) => chance >= 1f || (chance > 0f && UnityEngine.Random.value < chance);
 
 #if UNITY_EDITOR
         // Apply Inspector edits while the run is waiting or paused, too.

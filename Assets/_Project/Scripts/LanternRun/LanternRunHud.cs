@@ -7,22 +7,24 @@ namespace NhipViet.LanternRun
     [DisallowMultipleComponent]
     public sealed class LanternRunHud : MonoBehaviour
     {
-        [SerializeField] private TMP_Text drumCount;
+        [UnityEngine.Serialization.FormerlySerializedAs("drumCount")]
+        [SerializeField] private TMP_Text score;
         [SerializeField] private TMP_Text distance;
         [SerializeField] private TMP_Text tracking;
-        [SerializeField] private Image chargeFill;
+        [UnityEngine.Serialization.FormerlySerializedAs("chargeFill")]
+        [SerializeField] private Image fuelFill;
         [SerializeField] private GameObject overlay;
         [SerializeField] private TMP_Text overlayTitle;
         [SerializeField] private TMP_Text overlayDetail;
         [SerializeField] private TMP_Text actionLabel;
         [SerializeField] private Button pauseButton;
 
-        public void SetRun(int drums, int meters, float charge)
+        public void SetRun(int points, int meters, float fuel)
         {
-            drumCount.SetText("{0:0}", drums);
+            score.SetText("{0:0}", points);
             distance.SetText("{0:0} m", meters);
-            chargeFill.fillAmount = charge;
-            chargeFill.color = Color.Lerp(new Color32(231, 118, 68, 255), new Color32(255, 214, 116, 255), charge);
+            fuelFill.fillAmount = fuel;
+            fuelFill.color = Color.Lerp(new Color32(231, 118, 68, 255), new Color32(255, 214, 116, 255), fuel);
         }
 
         public void SetTracking(bool tracked)

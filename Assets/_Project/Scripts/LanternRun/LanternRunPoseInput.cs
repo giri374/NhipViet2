@@ -12,9 +12,13 @@ namespace NhipViet.LanternRun
         [SerializeField] private ClapGestureDetector clap;
         [SerializeField] private bool mirrorSteering = true;
         [SerializeField, Range(0.05f, 0.5f)] private float leanThreshold = 0.20f;
+        [SerializeField, Range(0.04f, 0.4f)]
+        [Tooltip("Độ nghiêng cần tăng thêm về cùng phía sau lần đổi làn đầu tiên.")]
+        private float additionalLeanThreshold = 0.12f;
         [SerializeField, Range(0f, 1f)] private float minimumConfidence = 0.4f;
 
         private bool centered;
+        private float secondLeanTarget;
         private float lastLean;
         private float previousSample = float.NegativeInfinity;
 
@@ -34,6 +38,7 @@ namespace NhipViet.LanternRun
             clap.Clapped -= OnClapped;
             previousSample = float.NegativeInfinity;
             centered = false;
+            secondLeanTarget = 0f;
         }
 
         private void OnClapped() => Boosted?.Invoke();
@@ -52,23 +57,49 @@ namespace NhipViet.LanternRun
 
             // Skip unreliable samples and reset steering only after the tracking timeout.
             bool wasTracking = Tracking;
-            if (!wasTracking)
-                centered = false;
             previousSample = Time.unscaledTime;
-            float lean = torso.x / -torso.y;
-            lastLean = wasTracking ? Mathf.Lerp(lastLean, lean, 0.5f) : lean;
+            int direction = ReadLean(torso.x / -torso.y, wasTracking);
+            if (direction == 0)
+                return;
 
-            // Returning upright arms the next lane change.
-            if (Mathf.Abs(lastLean) <= leanThreshold * 0.55f)
-                centered = true;
-            else if (centered && Mathf.Abs(lastLean) >= leanThreshold)
+            // MediaPipe may already mirror the camera image before producing joints.
+            bool imageMirrored = ImageSourceProvider.ImageSource?.GetTransformationOptions().flipHorizontally ?? false;
+            Steered?.Invoke(mirrorSteering != imageMirrored ? -direction : direction);
+        }
+
+        private int ReadLean(float lean, bool wasTracking)
+        {
+            if (!wasTracking)
             {
                 centered = false;
-                int direction = lastLean < 0f ? -1 : 1;
-                // MediaPipe may already mirror the camera image before producing joints.
-                bool imageMirrored = ImageSourceProvider.ImageSource?.GetTransformationOptions().flipHorizontally ?? false;
-                Steered?.Invoke(mirrorSteering != imageMirrored ? -direction : direction);
+                secondLeanTarget = 0f;
             }
+
+            lastLean = wasTracking ? Mathf.Lerp(lastLean, lean, 0.5f) : lean;
+            float strength = Mathf.Abs(lastLean);
+            int direction = lastLean < 0f ? -1 : 1;
+
+            if (strength <= leanThreshold * 0.55f)
+            {
+                centered = true;
+                secondLeanTarget = 0f;
+            }
+            else if (centered && strength >= leanThreshold)
+            {
+                centered = false;
+                // Include the raw sample so smoothing a held pose cannot trigger a second turn.
+                float initialStrength = Mathf.Max(strength, lean * direction);
+                secondLeanTarget = direction * (initialStrength + additionalLeanThreshold);
+                return direction;
+            }
+            else if (secondLeanTarget != 0f && Mathf.Sign(secondLeanTarget) == direction &&
+                strength >= Mathf.Abs(secondLeanTarget))
+            {
+                secondLeanTarget = 0f;
+                return direction;
+            }
+
+            return 0;
         }
 
         private bool Read(Joint joint, out Vector2 position)

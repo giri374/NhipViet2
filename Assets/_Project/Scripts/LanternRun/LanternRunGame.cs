@@ -25,6 +25,10 @@ namespace NhipViet.LanternRun
         private float roadBeamRange = 13f;
         [SerializeField] private Vector2 speeds = new Vector2(4.4f, 11.5f);
         [SerializeField, Min(0.1f)] private float boostDuration = 4f;
+        [SerializeField, Min(1), Tooltip("Số điểm nhận được khi nhặt một bánh trung thu.")]
+        private int mooncakePoints = 2;
+        [SerializeField, Range(0f, 1f), Tooltip("Phần thanh ga được nạp khi nhặt một trống bỏi.")]
+        private float fuelPerDrum = 0.35f;
         [SerializeField, Min(1f)] private float laneChangeSpeed = 11f;
 
         private RunState state;
@@ -40,9 +44,10 @@ namespace NhipViet.LanternRun
         private float laneOffset;
         private float lateralVelocity;
         private int lane;
-        private int drums;
+        private int score;
         private float distance;
-        private float charge;
+        private float fuel;
+        private bool boosting;
         private bool wasTracking;
 
         private void Awake()
@@ -58,7 +63,7 @@ namespace NhipViet.LanternRun
             UpdateLighting();
             hud.SetRun(0, 0, 0f);
             hud.SetTracking(false);
-            hud.ShowOverlay("Lái đèn cù", "Nghiêng người để đổi làn. Vỗ tay để thắp sáng đường và tăng tốc.",
+            hud.ShowOverlay("Lái đèn cù", $"Bánh +{mooncakePoints} điểm. Trống +1 điểm và ga.\nVỗ tay để tăng tốc.",
                 "Bắt đầu");
         }
 
@@ -98,8 +103,7 @@ namespace NhipViet.LanternRun
 
             // Keep lane motion and crossings stable through a slow frame.
             float delta = Mathf.Min(Time.deltaTime, 0.05f);
-            charge = Mathf.MoveTowards(charge, 0f, delta / boostDuration);
-            float speed = Mathf.Lerp(speeds.x, speeds.y, charge);
+            float speed = Mathf.Lerp(speeds.x, speeds.y, BoostStrength);
             float travel = speed * delta;
             if (travel <= 0f)
                 return;
@@ -109,7 +113,8 @@ namespace NhipViet.LanternRun
             UpdateLaneOffset(speed, delta);
 
             bool clear = track.Advance(travel, wheelTrackOrigin.x + previousOffset,
-                wheelTrackOrigin.x + laneOffset, wheelTrackOrigin.z, out float stepFraction, out int collected);
+                wheelTrackOrigin.x + laneOffset, wheelTrackOrigin.z, out float stepFraction,
+                out int collected, out int collectedDrums);
             travel *= stepFraction;
             delta *= stepFraction;
             laneOffset = Mathf.Lerp(previousOffset, laneOffset, stepFraction);
@@ -127,15 +132,21 @@ namespace NhipViet.LanternRun
             chaseCamera.localPosition = cameraPosition;
             rotorAngle = Mathf.Repeat(rotorAngle + travel * 37f, 360f);
             rotor.localRotation = rotorRotation * Quaternion.AngleAxis(rotorAngle, Vector3.up);
+            if (boosting)
+            {
+                fuel = Mathf.MoveTowards(fuel, 0f, delta / boostDuration);
+                boosting = fuel > 0f;
+            }
+            fuel = Mathf.Clamp01(fuel + collectedDrums * fuelPerDrum);
             UpdateLighting();
 
-            drums += collected;
+            score += collectedDrums + (collected - collectedDrums) * mooncakePoints;
             distance += travel;
-            hud.SetRun(drums, Mathf.FloorToInt(distance), charge);
+            hud.SetRun(score, Mathf.FloorToInt(distance), fuel);
             if (!clear)
             {
                 state = RunState.Crashed;
-                hud.ShowOverlay("Đụng đá!", $"Bạn đi được {Mathf.FloorToInt(distance)} m và nhặt {drums} trống bỏi.",
+                hud.ShowOverlay("Đụng đá!", $"Bạn ghi {score} điểm và đi được {Mathf.FloorToInt(distance)} m.",
                     "Chơi lại");
             }
         }
@@ -150,9 +161,10 @@ namespace NhipViet.LanternRun
             else if (state == RunState.Ready || state == RunState.Crashed)
             {
                 lane = 0;
-                drums = 0;
+                score = 0;
                 distance = 0f;
-                charge = 0f;
+                fuel = 0f;
+                boosting = false;
                 laneOffset = 0f;
                 lateralVelocity = 0f;
                 rotorAngle = 0f;
@@ -186,8 +198,8 @@ namespace NhipViet.LanternRun
             if (state == RunState.Ready || state == RunState.Crashed)
                 PrimaryAction();
 
-            if (state == RunState.Running)
-                charge = 1f;
+            if (state == RunState.Running && fuel > 0f)
+                boosting = true;
         }
 
         private void Steer(int direction)
@@ -217,8 +229,11 @@ namespace NhipViet.LanternRun
             rider.localPosition = riderStartPosition + Vector3.right * laneOffset + (wheelOffset - turn * wheelOffset);
         }
 
+        private float BoostStrength => boosting ? fuel : 0f;
+
         private void UpdateLighting()
         {
+            float charge = BoostStrength;
             lanternGlow.intensity = Mathf.Lerp(2.8f, 5f, charge);
             lanternGlow.range = Mathf.Lerp(5f, 8f, charge);
             float rangeScale = roadBeamRange / ReferenceBeamRange;
