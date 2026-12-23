@@ -10,7 +10,12 @@ namespace NhipViet.LanternRun
         [UnityEngine.Serialization.FormerlySerializedAs("drumCount")]
         [SerializeField] private TMP_Text score;
         [SerializeField] private TMP_Text distance;
-        [SerializeField] private TMP_Text tracking;
+        [SerializeField] private TMP_Text steerSignalLabel;
+        [SerializeField] private Image steerSignalDot;
+        [SerializeField] private TMP_Text clapSignalLabel;
+        [SerializeField] private Image clapSignalDot;
+        [SerializeField] private Color activeSignalColor = new Color32(88, 155, 100, 255);
+        [SerializeField] private Color inactiveSignalColor = new Color32(170, 79, 41, 255);
         [UnityEngine.Serialization.FormerlySerializedAs("chargeFill")]
         [SerializeField] private Image fuelFill;
         [SerializeField] private GameObject overlay;
@@ -23,19 +28,26 @@ namespace NhipViet.LanternRun
         {
             score.SetText("{0:0}", points);
             distance.SetText("{0:0} m", meters);
-            fuelFill.fillAmount = fuel;
-            fuelFill.color = Color.Lerp(new Color32(231, 118, 68, 255), new Color32(255, 214, 116, 255), fuel);
+            fuelFill.rectTransform.anchorMax = new Vector2(Mathf.Clamp01(fuel), 1f);
+            fuelFill.enabled = fuel > 0f;
         }
 
-        public void SetTracking(bool tracked)
+        public void SetSignals(bool steerActive, bool clapActive)
         {
-            tracking.text = tracked ? "Đã nhận diện tư thế" : "Đứng trước webcam, để thấy vai và hông";
+            steerSignalLabel.text = steerActive ? "ON" : "OFF";
+            steerSignalDot.color = steerActive ? activeSignalColor : inactiveSignalColor;
+            clapSignalLabel.text = clapActive ? "ON" : "OFF";
+            clapSignalDot.color = clapActive ? activeSignalColor : inactiveSignalColor;
         }
 
         public void ShowRun()
         {
-            overlay.SetActive(false);
-            pauseButton.interactable = true;
+            SetOverlayVisible(false);
+        }
+
+        public void ShowIntro()
+        {
+            SetOverlayVisible(true);
         }
 
         public void ShowOverlay(string title, string detail, string action)
@@ -43,8 +55,13 @@ namespace NhipViet.LanternRun
             overlayTitle.text = title;
             overlayDetail.text = detail;
             actionLabel.text = action;
-            overlay.SetActive(true);
-            pauseButton.interactable = false;
+            SetOverlayVisible(true);
+        }
+
+        private void SetOverlayVisible(bool visible)
+        {
+            overlay.SetActive(visible);
+            pauseButton.interactable = !visible;
         }
     }
 }

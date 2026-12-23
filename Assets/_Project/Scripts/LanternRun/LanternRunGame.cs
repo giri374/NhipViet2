@@ -48,7 +48,8 @@ namespace NhipViet.LanternRun
         private float distance;
         private float fuel;
         private bool boosting;
-        private bool wasTracking;
+        private bool wasSteerSignalActive;
+        private bool wasClapSignalActive;
 
         private void Awake()
         {
@@ -62,9 +63,8 @@ namespace NhipViet.LanternRun
             track.ResetTrack();
             UpdateLighting();
             hud.SetRun(0, 0, 0f);
-            hud.SetTracking(false);
-            hud.ShowOverlay("Lái đèn cù", $"Bánh +{mooncakePoints} điểm. Trống +1 điểm và ga.\nVỗ tay để tăng tốc.",
-                "Bắt đầu");
+            hud.SetSignals(false, false);
+            hud.ShowIntro();
         }
 
         private void OnEnable()
@@ -81,10 +81,13 @@ namespace NhipViet.LanternRun
 
         private void Update()
         {
-            if (wasTracking != pose.Tracking)
+            bool steerSignalActive = pose.SteerSignalActive;
+            bool clapSignalActive = pose.ClapSignalActive;
+            if (wasSteerSignalActive != steerSignalActive || wasClapSignalActive != clapSignalActive)
             {
-                wasTracking = pose.Tracking;
-                hud.SetTracking(wasTracking);
+                wasSteerSignalActive = steerSignalActive;
+                wasClapSignalActive = clapSignalActive;
+                hud.SetSignals(steerSignalActive, clapSignalActive);
             }
 
             if (Input.GetKeyDown(KeyCode.Escape))

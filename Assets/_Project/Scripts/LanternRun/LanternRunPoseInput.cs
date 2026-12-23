@@ -8,6 +8,8 @@ namespace NhipViet.LanternRun
     [DisallowMultipleComponent]
     public sealed class LanternRunPoseInput : MonoBehaviour
     {
+        private const float SignalDisplayDuration = 0.65f;
+
         [SerializeField] private PoseJointProvider pose;
         [SerializeField] private ClapGestureDetector clap;
         [SerializeField] private bool mirrorSteering = true;
@@ -21,8 +23,12 @@ namespace NhipViet.LanternRun
         private float secondLeanTarget;
         private float lastLean;
         private float previousSample = float.NegativeInfinity;
+        private float lastSteerSignal = float.NegativeInfinity;
+        private float lastClapSignal = float.NegativeInfinity;
 
-        public bool Tracking => Time.unscaledTime - previousSample < 0.45f;
+        public bool SteerSignalActive => Time.unscaledTime - lastSteerSignal < SignalDisplayDuration;
+        public bool ClapSignalActive => Time.unscaledTime - lastClapSignal < SignalDisplayDuration;
+        private bool Tracking => Time.unscaledTime - previousSample < 0.45f;
         public event Action<int> Steered;
         public event Action Boosted;
 
@@ -37,11 +43,17 @@ namespace NhipViet.LanternRun
             pose.PoseUpdated -= ReadPose;
             clap.Clapped -= OnClapped;
             previousSample = float.NegativeInfinity;
+            lastSteerSignal = float.NegativeInfinity;
+            lastClapSignal = float.NegativeInfinity;
             centered = false;
             secondLeanTarget = 0f;
         }
 
-        private void OnClapped() => Boosted?.Invoke();
+        private void OnClapped()
+        {
+            lastClapSignal = Time.unscaledTime;
+            Boosted?.Invoke();
+        }
 
         private void ReadPose()
         {
@@ -64,6 +76,7 @@ namespace NhipViet.LanternRun
 
             // MediaPipe may already mirror the camera image before producing joints.
             bool imageMirrored = ImageSourceProvider.ImageSource?.GetTransformationOptions().flipHorizontally ?? false;
+            lastSteerSignal = Time.unscaledTime;
             Steered?.Invoke(mirrorSteering != imageMirrored ? -direction : direction);
         }
 
